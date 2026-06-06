@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="AffineCipherApp_01.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AffineCipherApp_01"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="AffineCipherApp_01">
+    
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid>
+        <ScrollViewer Padding="24">
+            <StackPanel Spacing="16" HorizontalAlignment="Stretch">
+
+                <!-- Dosya yükleme buton arayüz -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="📁 KAYNAK DOSYA" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button x:ConnectionId='9' x:Name="BtnSelectFile" Content="Dosya Seç"                             />
+                            <TextBox x:ConnectionId='10' x:Name="TxtFilePath" Grid.Column="1" Margin="12,0,0,0" 
+                             IsReadOnly="True" RequestedTheme="Dark" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Metin textbox -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="📄 ORİJİNAL METİN" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBox x:ConnectionId='8' x:Name="TxtOriginalText" TextWrapping="Wrap" AcceptsReturn="True" 
+                         MinHeight="100" RequestedTheme="Dark" IsReadOnly="True"
+                         FontFamily="Consolas" />
+                    </StackPanel>
+                </Border>
+
+                <!-- (Key) Anahtar parametre numericupdown -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="🔑 ANAHTAR PARAMETRELERİ " FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- (Key a) Parametresi -->
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="a =" VerticalAlignment="Center"/>
+                                <NumberBox x:ConnectionId='7' x:Name="NumA" Value="0" Minimum="0" Maximum="25" Width="100" 
+       RequestedTheme="Dark" SpinButtonPlacementMode="Inline" 
+       ValidationMode="InvalidInputOverwritten" />
+                            </StackPanel>
+
+                            <!-- (Key b) Parametresi -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="24,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="b =" VerticalAlignment="Center"/>
+                                <NumberBox x:ConnectionId='6' x:Name="NumB" Value="0" Minimum="0" Maximum="25" Width="100" 
+       RequestedTheme="Dark" SpinButtonPlacementMode="Inline" 
+       ValidationMode="InvalidInputOverwritten" />
+                            </StackPanel>
+
+                            <!-- Şifrele Butonu -->
+                            <Button x:ConnectionId='5' x:Name="BtnEncrypt" Grid.Column="3" Content="Şifrele (Virüsle)" 
+Background="#D13438" Foreground="White" Width="150"                          />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Şifreli metin textbox -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="🦠 ŞİFRELİ METİN" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBox x:ConnectionId='4' x:Name="TxtEncryptedText" TextWrapping="Wrap" AcceptsReturn="True" 
+                         MinHeight="100" RequestedTheme="Dark" FontFamily="Consolas" IsReadOnly="True" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Şifre çözme textbox ve buton -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="🔓 ŞİFRE ÇÖZME" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <Button x:ConnectionId='3' x:Name="BtnDecrypt" Content="Dosya Şifre Çöz"                          />
+
+                        </StackPanel>
+                        <TextBox x:ConnectionId='2' x:Name="TxtDecryptedOutput" TextWrapping="Wrap" AcceptsReturn="True" 
+                         MinHeight="150" RequestedTheme="Dark" FontFamily="Consolas" IsReadOnly="True" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
+
